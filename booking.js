@@ -107,3 +107,48 @@
   });
 })();
 
+(() => {
+  const openButton = document.getElementById("open-booking-modal");
+  const modal = document.getElementById("booking-modal");
+  const closeButton = document.getElementById("booking-modal-close");
+  const iframe = document.getElementById("booking-modal-iframe");
+  if (!openButton || !modal || !closeButton || !iframe) return;
+
+  const openModal = () => {
+    // Load the calendar only on first open so the page stays fast.
+    if (!iframe.src) {
+      iframe.src = iframe.dataset.src;
+    }
+    modal.classList.add("is-open");
+    modal.setAttribute("aria-hidden", "false");
+    document.body.classList.add("booking-modal-open");
+    closeButton.focus();
+  };
+
+  const closeModal = () => {
+    modal.classList.remove("is-open");
+    modal.setAttribute("aria-hidden", "true");
+    document.body.classList.remove("booking-modal-open");
+    openButton.focus();
+  };
+
+  openButton.addEventListener("click", (event) => {
+    event.preventDefault();
+    openModal();
+  });
+
+  closeButton.addEventListener("click", closeModal);
+
+  modal.addEventListener("click", (event) => {
+    if (event.target === modal) {
+      closeModal();
+    }
+  });
+
+  document.addEventListener("keydown", (event) => {
+    if (event.key === "Escape" && modal.classList.contains("is-open")) {
+      closeModal();
+    }
+  });
+})();
+
