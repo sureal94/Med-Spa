@@ -48,6 +48,10 @@
     }
 
     if (!bookingForm.checkValidity()) {
+      if (errorMessage) {
+        errorMessage.textContent =
+          "Please complete all required fields correctly and try again.";
+      }
       showMessage(errorMessage);
       return;
     }
@@ -60,27 +64,42 @@
     setSubmitting(true);
 
     try {
-      const response = await fetch(bookingForm.action, {
+      const response = await fetch("/api/booking", {
         method: "POST",
         headers: {
           "Content-Type": "application/json",
           Accept: "application/json",
         },
-        body: JSON.stringify(Object.fromEntries(formData.entries())),
+        body: JSON.stringify({
+          name: formData.get("name"),
+          email: formData.get("email"),
+          phone: formData.get("phone"),
+          service: formData.get("service"),
+          notes: formData.get("notes"),
+        }),
       });
 
-      if (!response.ok) {
-        throw new Error("Submission failed");
+      const result = await response.json().catch(() => ({}));
+      if (!response.ok || !result.success) {
+        throw new Error(result.message || "Unable to submit your booking.");
       }
 
       bookingForm.reset();
       restoreDefaultService();
 
+      if (successMessage) {
+        successMessage.textContent =
+          "Thank you! We will contact you shortly.";
+      }
       showMessage(successMessage);
       successTimeout = setTimeout(() => {
         hideMessage(successMessage);
       }, 5000);
     } catch (error) {
+      if (errorMessage) {
+        errorMessage.textContent =
+          error.message || "Unable to submit your booking. Please try again.";
+      }
       showMessage(errorMessage);
     } finally {
       setSubmitting(false);

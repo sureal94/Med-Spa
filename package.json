@@ -1,0 +1,27 @@
+{
+  "name": "skin-care-spa-landing-page-2-main",
+  "version": "1.0.0",
+  "description": "Skin Total Care Med Spa website and booking API",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/sureal94/Med-Spa.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "bugs": {
+    "url": "https://github.com/sureal94/Med-Spa/issues"
+  },
+  "homepage": "https://github.com/sureal94/Med-Spa#readme",
+  "dependencies": {
+    "axios": "^1.18.1",
+    "cors": "^2.8.6",
+    "dotenv": "^17.4.2",
+    "express": "^5.2.1"
+  }
+}
