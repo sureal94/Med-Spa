@@ -38,9 +38,28 @@ const logGhlError = (error) => {
     message: error.message,
     status: error.response?.status,
     statusText: error.response?.statusText,
-    headers: error.response?.headers,
     data: error.response?.data,
+    url: error.config?.url
+      ? `${GHL_API_BASE_URL}${error.config.url}`
+      : error.response?.config?.url,
   });
+};
+
+const ghlPost = async (endpoint, payload) => {
+  console.log("GoHighLevel request:", {
+    apiKeyLoaded: Boolean(GHL_API_KEY),
+    locationId: GHL_LOCATION_ID,
+    endpoint: `${GHL_API_BASE_URL}${endpoint}`,
+  });
+
+  const response = await ghlClient.post(endpoint, payload);
+
+  console.log("GoHighLevel response:", {
+    status: response.status,
+    data: JSON.stringify(response.data),
+  });
+
+  return response;
 };
 
 app.post("/api/booking", async (req, res) => {
@@ -75,7 +94,7 @@ app.post("/api/booking", async (req, res) => {
   console.log("Booking received:", booking);
 
   try {
-    const contactResponse = await ghlClient.post("/contacts/upsert", {
+    const contactResponse = await ghlPost("/contacts/upsert", {
       locationId: GHL_LOCATION_ID,
       name: booking.name,
       email: booking.email,
@@ -98,7 +117,7 @@ app.post("/api/booking", async (req, res) => {
       `Additional Notes: ${booking.notes || "None provided."}`,
     ].join("\n");
 
-    await ghlClient.post(
+    await ghlPost(
       `/contacts/${encodeURIComponent(contactId)}/notes`,
       { body: noteBody },
     );
