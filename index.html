@@ -36,7 +36,8 @@
         <a href="#about">About</a>
         <a href="#providers">Providers</a>
       </nav>
-      <a class="btn btn-primary" href="#booking">Book Now</a>
+      <a class="btn btn-primary js-open-booking-modal"
+        href="https://api.leadconnectorhq.com/widget/bookings/skin-totale-booking">Book Appointment</a>
     </div>
   </header>
 
@@ -69,9 +70,8 @@
             experience tailored to you.
           </p>
           <div class="hero-actions">
-            <a class="btn btn-primary" href="#booking">Book Now</a>
-            <a class="btn btn-ghost" id="open-booking-modal"
-              href="https://api.leadconnectorhq.com/widget/bookings/skin-totale-booking">Book Online Calendar</a>
+            <a class="btn btn-primary js-open-booking-modal"
+              href="https://api.leadconnectorhq.com/widget/bookings/skin-totale-booking">Book Appointment</a>
             <a class="btn btn-ghost" href="#services">Explore Services</a>
           </div>
         </div>
@@ -92,23 +92,9 @@
 
         <div class="grid services-grid">
           <article class="card">
-            <img
-              src="https://st.depositphotos.com/1441511/4515/i/380/depositphotos_45158453-stock-photo-cosmetic-surgery.jpg"
-              alt="Botox injections treatment" loading="lazy" />
-            <h3>Botox Injections in San Juan Capistrano</h3>
-            <p>
-              Botox Injections smooth fine lines and wrinkles by gently
-              relaxing facial muscles for refreshed, natural results.
-            </p>
-            <div class="card-actions">
-              <a class="btn btn-ghost" href="botox-injections.html">Read More</a>
-            </div>
-          </article>
-
-          <article class="card">
             <img src="https://tse2.mm.bing.net/th/id/OIP.QUMrLkj3XSYwH6nQdq8fbQHaE8?pid=Api&P=0&h=220"
               alt="Dermal fillers treatment" loading="lazy" />
-            <h3>Dermal Fillers in San Juan Capistrano</h3>
+            <h3>Dermal Fillers</h3>
             <p>
               Dermal Fillers restore volume, smooth lines, and enhance facial
               contours for a youthful, balanced look.
@@ -121,7 +107,7 @@
           <article class="card">
             <img src="https://tse2.mm.bing.net/th/id/OIP.iozSNg5ZIUIytms0k7GPWQHaEi?pid=Api&P=0&h=220"
               alt="Microneedling treatment" loading="lazy" />
-            <h3>Microneedling in San Juan Capistrano</h3>
+            <h3>Microneedling</h3>
             <p>
               Microneedling stimulates collagen to refine texture, soften
               scars, and reveal smoother, firmer skin.
@@ -134,7 +120,7 @@
           <article class="card">
             <img src="https://tse1.mm.bing.net/th/id/OIP.6wOXTQO_OVgVPPEuwON5EAHaE8?pid=Api&P=0&h=220"
               alt="Chemical peel treatment" loading="lazy" />
-            <h3>Chemical Peels in San Juan Capistrano</h3>
+            <h3>Chemical Peels</h3>
             <p>
               Chemical Peels exfoliate dull layers to improve tone, texture,
               and overall radiance with a youthful glow.
@@ -147,7 +133,7 @@
           <article class="card">
             <img src="https://tse3.mm.bing.net/th/id/OIP.FNLWRRNxjmFA14bNOqPxuAHaE8?pid=Api&P=0&h=220"
               alt="PRP therapy treatment" loading="lazy" />
-            <h3>PRP Therapy in San Juan Capistrano</h3>
+            <h3>PRP Therapy</h3>
             <p>
               PRP therapy leverages your body’s growth factors to boost
               collagen and enhance natural radiance.
@@ -160,7 +146,7 @@
           <article class="card">
             <img src="https://tse3.mm.bing.net/th/id/OIP.n9sEXjFF98b_mGQ7XnJpPwHaE8?pid=Api&P=0&h=220"
               alt="IPL therapy treatment" loading="lazy" />
-            <h3>IPL Therapy in San Juan Capistrano</h3>
+            <h3>IPL Therapy</h3>
             <p>
               IPL Therapy targets pigmentation and redness to restore a clear,
               even, and luminous complexion.
@@ -173,26 +159,13 @@
           <article class="card">
             <img src="https://tse1.mm.bing.net/th/id/OIP.y9VJ76iz1sUfYwRU8IIbugHaE8?pid=Api&P=0&h=220"
               alt="Laser hair removal treatment" loading="lazy" />
-            <h3>Laser Hair Removal in San Juan Capistrano</h3>
+            <h3>Laser Hair Removal</h3>
             <p>
               Laser Hair Removal delivers long-lasting smoothness with precise
               technology and minimal downtime.
             </p>
             <div class="card-actions">
               <a class="btn btn-ghost" href="laser-hair-removal.html">Read More</a>
-            </div>
-          </article>
-
-          <article class="card">
-            <img src="https://tse2.mm.bing.net/th/id/OIP.gKhzDZhtn_7AK8C6QSyI4wHaE7?pid=Api&P=0&h=220"
-              alt="HydraFacial treatment" loading="lazy" />
-            <h3>HydraFacial in San Juan Capistrano</h3>
-            <p>
-              HydraFacial deeply cleanses, exfoliates, and hydrates for an
-              instantly refreshed glow.
-            </p>
-            <div class="card-actions">
-              <a class="btn btn-ghost" href="hydrafacial.html">Read More</a>
             </div>
           </article>
         </div>
@@ -213,7 +186,7 @@
               <br />
               At Skin Total Care Med Spa, we believe that true beauty begins
               with self-care. Our expert team specializes in advanced aesthetic
-              treatments, including Botox, dermal fillers, facials, PRP therapy,
+              treatments, including dermal fillers, facials, PRP therapy,
               microneedling, and laser skin rejuvenation all customized to your
               unique needs. We combine cutting-edge technology with a
               compassionate touch to help you look refreshed, youthful, and
@@ -320,7 +293,6 @@
                 <label for="service">Select Service *</label>
                 <select id="service" name="service" required>
                   <option value="" disabled selected>Select a service</option>
-                  <option value="Botox Injections">Botox Injections</option>
                   <option value="Dermal Fillers">Dermal Fillers</option>
                   <option value="Microneedling">Microneedling</option>
                   <option value="Chemical Peels">Chemical Peels</option>
@@ -329,7 +301,6 @@
                   <option value="Laser Hair Removal">
                     Laser Hair Removal
                   </option>
-                  <option value="HydraFacial">HydraFacial</option>
                 </select>
               </div>
             </div>
@@ -337,10 +308,12 @@
               <label for="notes">Additional Notes</label>
               <textarea id="notes" name="notes"></textarea>
             </div>
-            <div style="margin-top: 22px;">
+            <div style="margin-top: 22px; display: flex; flex-wrap: wrap; gap: 12px;">
               <button class="btn btn-primary" type="submit" id="book-button">
                 Book Now
               </button>
+              <a class="btn btn-ghost js-open-booking-modal"
+                href="https://api.leadconnectorhq.com/widget/bookings/skin-totale-booking">Book Appointment</a>
             </div>
           </form>
           <div id="form-success" class="form-feedback form-success is-hidden" role="status" aria-live="polite">

@@ -108,13 +108,16 @@
 })();
 
 (() => {
-  const openButton = document.getElementById("open-booking-modal");
+  const openButtons = document.querySelectorAll(".js-open-booking-modal");
   const modal = document.getElementById("booking-modal");
   const closeButton = document.getElementById("booking-modal-close");
   const iframe = document.getElementById("booking-modal-iframe");
-  if (!openButton || !modal || !closeButton || !iframe) return;
+  if (!openButtons.length || !modal || !closeButton || !iframe) return;
 
-  const openModal = () => {
+  let lastTrigger = null;
+
+  const openModal = (trigger) => {
+    lastTrigger = trigger;
     // Load the calendar only on first open so the page stays fast.
     if (!iframe.src) {
       iframe.src = iframe.dataset.src;
@@ -129,12 +132,16 @@
     modal.classList.remove("is-open");
     modal.setAttribute("aria-hidden", "true");
     document.body.classList.remove("booking-modal-open");
-    openButton.focus();
+    if (lastTrigger) {
+      lastTrigger.focus();
+    }
   };
 
-  openButton.addEventListener("click", (event) => {
-    event.preventDefault();
-    openModal();
+  openButtons.forEach((button) => {
+    button.addEventListener("click", (event) => {
+      event.preventDefault();
+      openModal(button);
+    });
   });
 
   closeButton.addEventListener("click", closeModal);
