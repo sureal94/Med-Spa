@@ -871,6 +871,33 @@ section[id] {
     padding: 24px;
   }
 
+  /* Larger tap targets for nav and footer links */
+  .site-header .nav-links a {
+    display: inline-block;
+    padding: 12px 4px;
+  }
+
+  .back-link {
+    padding: 8px 0;
+  }
+
+  .footer a {
+    display: inline-block;
+    padding: 6px 4px;
+  }
+
+  /* Keep footer links clear of the floating chat launcher */
+  .footer {
+    padding-bottom: 84px;
+  }
+
+  /* Slightly larger star ratings for readability on phones */
+  .review-stars svg,
+  .review-stars .star-half {
+    width: 14px;
+    height: 14px;
+  }
+
   /* Compact header on mobile */
   .site-header .nav {
     padding: 10px 0;
@@ -892,6 +919,7 @@ section[id] {
   }
 
   .site-header .btn {
+    min-height: 44px;
     padding: 8px 14px;
     font-size: 0.85rem;
   }
@@ -962,11 +990,14 @@ section[id] {
     padding: 48px 0;
   }
 
+  html,
+  body {
+    overflow-x: hidden;
+  }
+
   body {
     font-size: 16px;
     line-height: 1.65;
-    padding-bottom: 92px;
-    overflow-x: hidden;
   }
 
   .hero .btn,
@@ -974,6 +1005,47 @@ section[id] {
   .mobile-cta .btn {
     min-height: 52px;
     padding: 14px 24px;
+  }
+
+  /* Stack CTA buttons full-width so they are easy to tap and never overflow */
+  .hero-actions {
+    width: 100%;
+  }
+
+  .hero-actions .btn {
+    flex: 1 1 100%;
+    width: 100%;
+  }
+
+  .form-card .btn {
+    width: 100%;
+  }
+
+  .badge {
+    white-space: normal;
+    text-align: center;
+  }
+
+  .section-subtitle {
+    font-size: 0.98rem;
+  }
+
+  .hero-media {
+    min-height: 280px;
+    padding: 20px;
+  }
+
+  .about-grid,
+  .providers-grid {
+    gap: 20px;
+  }
+
+  .provider {
+    padding: 20px;
+  }
+
+  .form-card textarea {
+    min-height: 100px;
   }
 
   .services-grid {
@@ -1042,7 +1114,7 @@ section[id] {
   }
 
   .site-header .btn {
-    min-height: 40px;
+    min-height: 44px;
     padding: 6px 12px;
     font-size: 0.8rem;
   }
@@ -1153,11 +1225,28 @@ body.booking-modal-open {
 
 @media (max-width: 640px) {
   .booking-modal {
-    padding: 12px;
+    padding: 10px;
+    padding-top: calc(10px + env(safe-area-inset-top, 0px));
+    padding-bottom: calc(10px + env(safe-area-inset-bottom, 0px));
   }
 
   .booking-modal-panel {
+    width: 100%;
     height: 100%;
-    padding: 50px 8px 8px;
+    max-height: 100dvh;
+    padding: 54px 8px 8px;
+    border-radius: 16px;
+  }
+
+  .booking-modal-close {
+    width: 44px;
+    height: 44px;
+    top: 8px;
+    right: 8px;
+    font-size: 1.5rem;
+  }
+
+  .booking-modal-iframe {
+    -webkit-overflow-scrolling: touch;
   }
 }

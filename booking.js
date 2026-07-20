@@ -11,7 +11,7 @@
   const setSubmitting = (isSubmitting) => {
     if (!submitButton) return;
     submitButton.disabled = isSubmitting;
-    submitButton.textContent = isSubmitting ? "Booking..." : "Book Now";
+    submitButton.textContent = isSubmitting ? "Booking..." : "Book Consultation";
   };
 
   const showMessage = (element) => {
