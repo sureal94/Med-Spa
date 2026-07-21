@@ -906,10 +906,18 @@ section[id] {
     height: 14px;
   }
 
-  /* Compact header on mobile */
+  /* Compact header on mobile: hamburger left of logo, no Book button */
   .site-header .nav {
+    position: relative;
     padding: 10px 0;
-    gap: 12px;
+    gap: 10px;
+    flex-wrap: wrap;
+    justify-content: flex-start;
+    align-items: center;
+  }
+
+  .site-header .brand {
+    order: 0;
   }
 
   .site-header .brand img {
@@ -922,14 +930,15 @@ section[id] {
   }
 
   .site-header .nav-links {
+    order: 2;
     gap: 10px;
     font-size: 0.85rem;
+    margin-left: auto;
   }
 
+  /* Hide header Book Appointment / Book Now on mobile */
   .site-header .btn {
-    min-height: 44px;
-    padding: 8px 14px;
-    font-size: 0.85rem;
+    display: none;
   }
 
   .nav-links {
@@ -958,16 +967,13 @@ section[id] {
     font-size: 0.8rem;
   }
 
-  /* Hamburger with legal links in the header */
-  .site-header .nav {
-    position: relative;
-  }
-
+  /* Hamburger sits left of the logo */
   .nav-menu-toggle {
     display: inline-flex;
     align-items: center;
     justify-content: center;
     flex-shrink: 0;
+    order: -1;
     width: 40px;
     height: 40px;
     padding: 0;
@@ -993,7 +999,8 @@ section[id] {
   .nav-legal-menu {
     position: absolute;
     top: calc(100% + 6px);
-    right: 0;
+    left: 0;
+    right: auto;
     z-index: 200;
     min-width: 250px;
     flex-direction: column;
@@ -1168,10 +1175,9 @@ section[id] {
     font-size: 0.8rem;
   }
 
-  .site-header .btn {
-    min-height: 44px;
-    padding: 6px 12px;
-    font-size: 0.8rem;
+  .nav-menu-toggle {
+    width: 36px;
+    height: 36px;
   }
 
   /* Extra-tight footer on very small phones */
