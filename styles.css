@@ -930,10 +930,13 @@ section[id] {
   }
 
   .site-header .nav-links {
+    position: absolute;
+    left: 50%;
+    transform: translateX(-50%);
     order: 2;
     gap: 10px;
     font-size: 0.85rem;
-    margin-left: auto;
+    margin-left: 0;
   }
 
   /* Hide header Book Appointment / Book Now on mobile */
@@ -945,10 +948,9 @@ section[id] {
     gap: 14px;
   }
 
-  /* Compact footer on mobile: copyright only.
-     Extra bottom padding keeps it clear of the floating CTA/chat launcher. */
+  /* Compact footer on mobile: copyright only */
   .footer {
-    padding: 14px 0 88px;
+    padding: 12px 0;
   }
 
   .footer .footer-inner {
@@ -1182,7 +1184,7 @@ section[id] {
 
   /* Extra-tight footer on very small phones */
   .footer {
-    padding: 10px 0 84px;
+    padding: 10px 0;
   }
 
   .footer-copyright {
