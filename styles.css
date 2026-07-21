@@ -911,13 +911,14 @@ section[id] {
     position: relative;
     padding: 10px 0;
     gap: 10px;
-    flex-wrap: wrap;
+    flex-wrap: nowrap;
     justify-content: flex-start;
     align-items: center;
   }
 
   .site-header .brand {
     order: 0;
+    flex-shrink: 0;
   }
 
   .site-header .brand img {
@@ -929,14 +930,25 @@ section[id] {
     font-size: 0.9rem;
   }
 
+  /* Keep Services / About / Providers on one line, centered in remaining space */
   .site-header .nav-links {
-    position: absolute;
-    left: 50%;
-    transform: translateX(-50%);
+    position: static;
+    transform: none;
     order: 2;
-    gap: 10px;
+    flex: 1;
+    display: flex;
+    flex-wrap: nowrap;
+    justify-content: center;
+    align-items: center;
+    gap: 12px;
     font-size: 0.85rem;
     margin-left: 0;
+    white-space: nowrap;
+  }
+
+  .site-header .nav-links a {
+    padding: 8px 2px;
+    white-space: nowrap;
   }
 
   /* Hide header Book Appointment / Book Now on mobile */
@@ -945,7 +957,7 @@ section[id] {
   }
 
   .nav-links {
-    gap: 14px;
+    gap: 12px;
   }
 
   /* Compact footer on mobile: copyright only */
