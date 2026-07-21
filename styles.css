@@ -809,6 +809,19 @@ section[id] {
   font-size: 0.95rem;
 }
 
+.footer-copyright {
+  grid-column: 1 / -1;
+  text-align: center;
+  font-size: 0.85rem;
+  margin-top: 6px;
+}
+
+/* Legal links hamburger in the header (shown on mobile only) */
+.nav-menu-toggle,
+.nav-legal-menu {
+  display: none;
+}
+
 .fade-up {
   animation: fadeUp 1s ease both;
 }
@@ -886,11 +899,6 @@ section[id] {
     padding: 6px 4px;
   }
 
-  /* Keep footer links clear of the floating chat launcher */
-  .footer {
-    padding-bottom: 84px;
-  }
-
   /* Slightly larger star ratings for readability on phones */
   .review-stars svg,
   .review-stars .star-half {
@@ -928,41 +936,88 @@ section[id] {
     gap: 14px;
   }
 
-  /* More compact footer on mobile */
+  /* Compact footer on mobile: copyright only.
+     Extra bottom padding keeps it clear of the floating CTA/chat launcher. */
   .footer {
-    padding: 16px 0;
+    padding: 14px 0 88px;
   }
 
   .footer .footer-inner {
     grid-template-columns: 1fr;
-    gap: 6px;
+    gap: 0;
   }
 
   .footer-left,
   .footer-center,
   .footer-right {
-    justify-self: center;
-    text-align: center;
-    font-size: 0.85rem;
-  }
-
-  .footer-left {
-    flex-direction: column;
-    gap: 2px;
-  }
-
-  .footer-center {
-    white-space: normal;
-  }
-
-  .footer-right {
-    flex-direction: column;
-    align-items: center;
-    gap: 4px;
-  }
-
-  .footer-sep {
     display: none;
+  }
+
+  .footer-copyright {
+    margin-top: 0;
+    font-size: 0.8rem;
+  }
+
+  /* Hamburger with legal links in the header */
+  .site-header .nav {
+    position: relative;
+  }
+
+  .nav-menu-toggle {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    width: 40px;
+    height: 40px;
+    padding: 0;
+    background: transparent;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    color: var(--gold-soft);
+    cursor: pointer;
+    transition: border-color var(--transition), color var(--transition);
+  }
+
+  .nav-menu-toggle:hover,
+  .nav-menu-toggle:focus {
+    border-color: var(--gold);
+    color: var(--gold);
+  }
+
+  .nav-menu-toggle svg {
+    width: 18px;
+    height: 18px;
+  }
+
+  .nav-legal-menu {
+    position: absolute;
+    top: calc(100% + 6px);
+    right: 0;
+    z-index: 200;
+    min-width: 250px;
+    flex-direction: column;
+    padding: 8px;
+    background: rgba(11, 11, 11, 0.97);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    box-shadow: var(--shadow);
+  }
+
+  .site-header .nav.is-menu-open .nav-legal-menu {
+    display: flex;
+  }
+
+  .nav-legal-menu a {
+    padding: 10px 12px;
+    font-size: 0.9rem;
+    color: var(--muted);
+    text-align: center;
+  }
+
+  .nav-legal-menu a:hover,
+  .nav-legal-menu a:focus {
+    color: var(--ivory);
   }
 
   .reviews-grid {
@@ -1121,17 +1176,11 @@ section[id] {
 
   /* Extra-tight footer on very small phones */
   .footer {
-    padding: 12px 0;
+    padding: 10px 0 84px;
   }
 
-  .footer-left,
-  .footer-center,
-  .footer-right {
-    font-size: 0.8rem;
-  }
-
-  .footer-right {
-    gap: 2px;
+  .footer-copyright {
+    font-size: 0.75rem;
   }
 }
 

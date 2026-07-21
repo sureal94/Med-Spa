@@ -108,6 +108,32 @@
 })();
 
 (() => {
+  const nav = document.querySelector(".site-header .nav");
+  const toggleButton = document.querySelector(".nav-menu-toggle");
+  if (!nav || !toggleButton) return;
+
+  const setOpen = (isOpen) => {
+    nav.classList.toggle("is-menu-open", isOpen);
+    toggleButton.setAttribute("aria-expanded", isOpen ? "true" : "false");
+  };
+
+  toggleButton.addEventListener("click", () => {
+    setOpen(!nav.classList.contains("is-menu-open"));
+  });
+
+  // Close the menu when tapping anywhere outside of it
+  document.addEventListener("click", (event) => {
+    if (!nav.classList.contains("is-menu-open")) return;
+    if (
+      !event.target.closest(".nav-legal-menu") &&
+      !event.target.closest(".nav-menu-toggle")
+    ) {
+      setOpen(false);
+    }
+  });
+})();
+
+(() => {
   const openButtons = document.querySelectorAll(".js-open-booking-modal");
   const modal = document.getElementById("booking-modal");
   const closeButton = document.getElementById("booking-modal-close");
